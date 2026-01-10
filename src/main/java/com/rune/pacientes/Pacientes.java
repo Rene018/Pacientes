@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Pacientes {
 
     static String menuPrincipal() {
-        return "1- Registrar paciente\n2- Mostrar pacientes registrados\n3- Atender paciente\n4- Salir";
+        return "1- Registrar paciente\n2- Mostrar pacientes registrados\n3- Atender paciente\n4- eliminar paciente\n5- salir";
     }
 
     static String menuEstPaciente() {
@@ -32,7 +32,7 @@ public class Pacientes {
         return op;
     }
 
-static public int validarEntradaEdad(int min, int max, String mensaje) {
+    static public int validarEntradaEdad(int min, int max, String mensaje) {
 
         boolean boleanito = false;
         int op = 0;
@@ -53,19 +53,21 @@ static public int validarEntradaEdad(int min, int max, String mensaje) {
         } while (boleanito == false);
         return op;
     }
-    static public String llenarSalida(persona paciente){
-      String mensajito= paciente== null? "holis\n":paciente.mostrar_paciente()+"\n";
-      return mensajito;
-    
+
+    static public String llenarSalida(persona paciente) {
+        String mensajito = paciente == null ? "" : paciente.mostrar_paciente() + "\n";
+        return mensajito;
+
     }
     public static void main(String[] args) {
         int op = 0;
+        int op2 = 0;
         persona p1 = null;
         persona p2 = null;
         persona p3 = null;
         persona p4 = null;
         do {
-            op = validarEntrada(1, 4, menuPrincipal());
+            op = validarEntrada(1, 5, menuPrincipal());
             switch (op) {
                 case 1:
                     if (p4 != null) {
@@ -101,15 +103,18 @@ static public int validarEntradaEdad(int min, int max, String mensaje) {
                     }
                     break;
                 case 2:
-                    StringBuilder mensajito =new StringBuilder();
-                   mensajito.append(llenarSalida(p1));
-                   mensajito.append(llenarSalida(p2));
-                   mensajito.append(llenarSalida(p3));
-                   mensajito.append(llenarSalida(p4));
+                    if (p1 == null && p2 == null && p3 == null && p4 == null) {
+                        System.out.println("no hay pacientes");
+                    }
+                    StringBuilder mensajito = new StringBuilder();
+                    mensajito.append(llenarSalida(p1));
+                    mensajito.append(llenarSalida(p2));
+                    mensajito.append(llenarSalida(p3));
+                    mensajito.append(llenarSalida(p4));
                     System.out.println(mensajito);
                     break;
                 case 3:
-int op2 = 0;
+
                     if (p1 == null && p2 == null && p3 == null && p4 == null) {
                         System.out.println("no hay pacientes");
                     } else {
@@ -156,9 +161,54 @@ int op2 = 0;
                     }
 
                     break;
+                case 4:
+                    if (p1 == null && p2 == null && p3 == null && p4 == null) {
+                        System.out.println("no hay pacientes");
+                    } else {
+                        try {
+                            System.out.println("********************");
+                            System.out.println("Escoja el paciente");
+                            if (p1.getEstado().equals("Registrado")) {
+                                System.out.println("1. " + p1.getNombre_completo());
+                            }
+                            if (p2.getEstado().equals("Registrado")) {
+                                System.out.println("2. " + p2.getNombre_completo());
+                            }
+                            if (p3.getEstado().equals("Registrado")) {
+                                System.out.println("3. " + p3.getNombre_completo());
+                            }
+                            if (p4.getEstado().equals("Registrado")) {
+                                System.out.println("4. " + p4.getNombre_completo());
+                            }
+
+                        } catch (Exception e) {
+
+                        }
+                        System.out.println("ingrese el numero del paciente a atender");
+                        op2 = new Scanner(System.in).nextInt();
+                        if (op2 == 1) {
+                            p1 = null;
+                            System.out.println("paciente eliminado");
+                        }
+                        if (op2 == 2) {
+                            p2 = null;
+                            System.out.println("paciente eliminado");
+
+                        }
+                        if (op2 == 3) {
+                            p3 = null;
+                            System.out.println("paciente eliminado");
+
+                        }
+                        if (op2 == 4) {
+                            p4 = null;
+                            System.out.println("paciente eliminado");
+
+                        }
+                    }
+
             }
-        } while (op != 4);
+        } while (op != 5);
 
     }
 }
-

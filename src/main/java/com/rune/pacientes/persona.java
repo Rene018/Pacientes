@@ -8,7 +8,7 @@ public class persona {
     String motivo_de_consulta;
     String telefonos;
     String tipo_paciente;
-    String estado = "Registrado";
+    String estado;
 
     public persona(String nombre_completo, String numero_documento, int edad, String motivo_de_consulta, String telefonos) {
         this.nombre_completo = nombre_completo;
@@ -17,7 +17,7 @@ public class persona {
         this.motivo_de_consulta = motivo_de_consulta;
         this.telefonos = telefonos;
         this.tipo_paciente = calcular_paciente();
-        this.estado = estado;
+        this.estado= "Registrado";
     }
 
     public String getNombre_completo() {
@@ -77,7 +77,7 @@ public class persona {
     }
 
     public String calcular_paciente() {
-        String vtipo_paciente = edad >= 18 ? "Mayordeedad" : "Menor de edad";
+        String vtipo_paciente = edad >= 18 ? "Mayor de edad" : "Menor de edad";
         return vtipo_paciente;
     }
 

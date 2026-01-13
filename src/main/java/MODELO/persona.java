@@ -1,14 +1,14 @@
-package com.rune.pacientes;
+package MODELO;
 
 public class persona {
 
-    String nombre_completo;
-    String numero_documento;
-    int edad;
-    String motivo_de_consulta;
-    String telefonos;
-    String tipo_paciente;
-    String estado;
+    private String nombre_completo;
+    private String numero_documento;
+    private int edad;
+    private String motivo_de_consulta;
+    private String telefonos;
+    private String tipo_paciente;
+    private String estado;
 
     public persona(String nombre_completo, String numero_documento, int edad, String motivo_de_consulta, String telefonos) {
         this.nombre_completo = nombre_completo;
@@ -17,7 +17,7 @@ public class persona {
         this.motivo_de_consulta = motivo_de_consulta;
         this.telefonos = telefonos;
         this.tipo_paciente = calcular_paciente();
-        this.estado= "Registrado";
+        this.estado = "Registrado";
     }
 
     public String getNombre_completo() {
@@ -76,7 +76,7 @@ public class persona {
         this.estado = estado;
     }
 
-    public String calcular_paciente() {
+    private String calcular_paciente() {
         String vtipo_paciente = edad >= 18 ? "Mayor de edad" : "Menor de edad";
         return vtipo_paciente;
     }
@@ -87,14 +87,14 @@ public class persona {
             tel += telefonos;
         } else {
             for (int i = 0; i < telefonos.split(",").length; i++) {
-                tel+=telefonos.split(",").length +"\n";
+                tel += telefonos.split(",").length + "\n";
             }
         }
         return tel.substring(1);
     }
 
     public String mostrar_paciente() {
-        return"nombre completo:" + nombre_completo + "\n numero documento:" + numero_documento + "\n edad:" + edad + "\n motivo de consulta:" + motivo_de_consulta + "\n telefonos:" + mostrarTelefono() + "\n tipo paciente:" + tipo_paciente + "\n estado:" + estado;
+        return "nombre completo:" + nombre_completo + "\n numero documento:" + numero_documento + "\n edad:" + edad + "\n motivo de consulta:" + motivo_de_consulta + "\n telefonos:" + mostrarTelefono() + "\n tipo paciente:" + tipo_paciente + "\n estado:" + estado;
     }
 
 }
